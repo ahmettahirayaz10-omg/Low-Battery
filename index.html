@@ -1,0 +1,136 @@
+<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Low Battery</title>
+<meta name="claude:search" content="Low Battery, Team Lyron 10953 için yıldız tahtalı FRC strateji masa oyunu. 2-4 takım aynı cihazda zar atar, departman alır, kart çeker. Monopoly tarzı.">
+<link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#080b22;--pn:#121842;--ln:#3b4aa0;--tx:#e8ecff;--bl:#38c6f4;--pu:#a874ff;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse 60% 40% at 15% 20%,#6a2bc066,transparent),radial-gradient(ellipse 55% 45% at 85% 75%,#0b7fb866,transparent),radial-gradient(ellipse 40% 30% at 75% 10%,#c0308844,transparent),var(--bg);background-attachment:fixed;min-height:100vh;color:var(--tx);font:15px/1.45 'Exo 2',system-ui,sans-serif}
+main{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(260px,1fr);gap:16px;max-width:1150px;margin:auto;padding:12px}
+@media(max-width:760px){main{grid-template-columns:1fr}}
+h1{margin:0;font-weight:800;color:var(--bl)}svg{width:100%;max-height:92vh}#b{transform:perspective(1300px) rotateX(22deg);filter:drop-shadow(0 30px 24px #000a)}.hop{animation:hop .8s ease-in-out infinite alternate}@keyframes hop{to{transform:translateY(-12px)}}.av{width:34px;height:34px;max-height:none}.c .av{width:56px;height:56px;vertical-align:middle;margin-right:10px}
+button{font:600 15px 'Exo 2',system-ui;color:var(--tx);background:var(--pn);border:1px solid var(--bl);border-radius:8px;padding:9px 14px;cursor:pointer;margin:4px 4px 0 0}button:disabled{opacity:.35}
+.p{display:flex;gap:8px;padding:7px 0;border-bottom:1px solid var(--ln)}.p b{flex:1}.on{background:#38c6f422}
+#log{font-size:13px;opacity:.8;max-height:160px;overflow:auto}
+#ov{position:fixed;inset:0;background:#040515d9;display:none;place-items:center;padding:16px;z-index:5}
+.c{animation:in .45s;position:relative;box-shadow:0 0 40px #a874ff88;width:min(400px,100%);max-height:88vh;overflow:auto;background:var(--pn);border:2px solid var(--pu);border-radius:16px;padding:20px}.c button{display:block;width:100%;text-align:left}
+.c.stem,.c.sp,.c.men{--k:#38c6f4;border:3px double var(--k);box-shadow:0 0 45px var(--k);background:radial-gradient(circle at 50% 0,#2b2f7a,#0c1036 65%);text-align:center}.c.sp{--k:#ffd166}.c.men{--k:#c38bff}
+.c.stem::before,.c.sp::before,.c.men::before{display:block;white-space:pre;font-weight:800;color:var(--k);font-size:20px;line-height:1.7;border-bottom:1px solid var(--k);padding-bottom:8px}.c.stem::before{content:'⚛️\A STEM Bilgi Kartı'}.c.sp::before{content:'🤝\A Sponsor Kartı'}.c.men::before{content:'🧭\A Mentör Jokeri'}
+.c .back{aspect-ratio:3/4;text-align:center;font-size:18px;border:2px solid var(--k);outline:1px solid var(--k);outline-offset:-12px;border-radius:14px;background:conic-gradient(from 0,#171d55,#35207a,#10305e,#35207a,#171d55)}.back::before{content:'✦';display:block;font-size:110px;color:var(--k);text-shadow:0 0 30px var(--k)}.back::after{content:'LYRON 10953';display:block;margin-top:14px;font-weight:800}
+@keyframes in{from{transform:perspective(800px) rotateY(90deg)}}
+.core{animation:pl 2.4s ease-in-out infinite}.ring{animation:sp 60s linear infinite}.rift{animation:pl 1.7s steps(5) infinite}@keyframes pl{50%{opacity:.35}}@keyframes sp{to{transform:rotate(360deg)}}
+#fx{position:fixed;inset:0;pointer-events:none;z-index:6;overflow:hidden}#fx i{position:absolute;top:-8%;font-style:normal;animation:fall linear infinite;text-shadow:0 0 14px currentColor}@keyframes fall{to{transform:translateY(115vh) rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style></head><body><main><section><svg id="b" viewBox="-520 -560 1040 1030" role="img" aria-label="Yıldız tahta"><g id="bg"></g><g id="dy"></g></svg></section>
+<aside><h1>Low Battery</h1><div>Team Lyron 10953</div><div id="ps"></div><div id="act"></div><p id="info">Bir kareye dokunarak ne yaptığını gör.</p><div id="log"></div></aside></main><div id="fx"></div><div id="ov"><div class="c" id="m"></div></div>
+<script>
+const $=i=>document.getElementById(i),rnd=n=>Math.random()*n|0,mix=a=>{for(let i=a.length;i--;){let j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
+const D=[["Awards","Yazı ve sunum hazırlar, süreci takip eder."],["Dökümantasyon","Raporlar, belgeler, arşivler."],["Proje","FIRST değerlerini yayar, eğitim ve proje planlar."],["Fonlama","Sponsor bulur, kâr-zarar planlar."],["Sosyal Medya","Web sitesi, sosyal medya, dijital tasarım."],["CAD ve Tasarım","SolidWorks ile parça tasarlar."],["Mekanik","Montaj ve robot testleri."],["Yazılım","Robot kodu, mobil ve web."],["Elektrik Elektronik","Devre, kablolama, donanım."]];
+const J=[["FRC 101","Yeni kurulacak takımlar için mühendislik, yazılım ve yönetim deneyimlerimizi bir rehberde topladık. Rehber, bütçe engellerini aşma yollarını ve hibe başvuru adımlarını anlatıyor."],["TalkHub","Her buluşmada farklı bir FRC takımını konuk ettiğimiz çevre odaklı bir webinar serisi. İklim, biyolojik çeşitlilik ve atık yönetimi gibi konularda takımlar deneyimlerini paylaşıyor."],["Future Cards","Sasalı Ortaokulu'nda 70 öğrenciye ilham olduk. Öğrenciler LYRON 2050 görev kartlarıyla kriz senaryolarına çözüm üretip ortak bir gezegen modeli kurdu."],["Design The Future","İsmail Rahmi Karadavut İlkokulu'nda iki günlük bir Canva eğitimi düzenledik. 600 öğrenci dijital tasarımı tanıdı ve kendi afişlerini hazırlamayı öğrendi."],["Brighter Together","Farklı şehirlerdeki FRC takımlarıyla bilim ve teknoloji üzerine eğitici sesli içerikler hazırladık. Amacımız bu içerikleri ortaokul öğrencilerine ulaştırmak."],["CanvaLab","Güney Sevindik eşliğinde FRC takımlarına uygulamalı bir Canva eğitimi düzenledik. 35 takımdan 90 kişi görsel tasarımın temellerini öğrendi."],["COP31 Çalıştay","Gediz Deltası'ndaki su krizine yönelik SATUS akifer yönetimi projemizi masaya taşıdık. Gençlik İklim Bildirgesi'ni Milli Eğitim Bakanı Yusuf Tekin'e sunduk."],["IdeaLab","Bakırçay Üniversitesi'nde üç akademisyenle dört oturum gerçekleştirdik. 43 kişi proje yönetimi, biyomalzeme ve biyosensör konularını dinledi."],["DeltaVision","Erasmus+ ile okulumuza gelen öğrencilerle Sasalı Kuş Cenneti'ni gezdik. Kuş türlerini ve ekolojik dengeyi birlikte gözlemledik."],["Lyrobot","Kıyı ve su yüzeyindeki atıkları toplayan hibrit bir temizlik robotu tasarladık. Prototipi TÜBİTAK 4006 sergisinde tanıttık ve 6500 kişiye ilham olduk."]];
+// soru|doğru|yanlış|yanlış
+const Q=`FRC'de maçın robotların sürücüsüz hareket ettiği bölümü?|Otonom|Teleop|Endgame
+Bir FRC ittifakında genelde kaç takım sahaya çıkar?|3|2|4
+FIRST'ün rekabette saygı ve yardımlaşma ilkesi?|Gracious Professionalism|Fair Trade|Open Source
+2026 sezonunda FRC robotunun ana kontrolcüsü hangisiydi?|roboRIO|Arduino Uno|Micro:bit
+FRC robot bataryasının nominal gerilimi?|12 V|5 V|24 V
+V = I × R hangi yasadır?|Ohm yasası|Newton yasası|Hooke yasası
+12 V altında 6 Ω dirençten kaç amper geçer?|2 A|6 A|72 A
+Tork neyin çarpımıdır?|Kuvvet × kuvvet kolu|Kütle × hız|Güç × zaman
+Dişli oranı 10:1 redüksiyon neyi artırır?|Torku|Hızı|Voltajı
+PID'deki I neyi ifade eder?|İntegral|İvme|İtki
+CAD ne demektir?|Bilgisayar destekli tasarım|Kod analiz düzeni|Kontrollü akım dağıtımı
+Hangisi FRC'de resmî programlama dillerindendir?|Java|PHP|Swift
+CAN hattı ne işe yarar?|Cihazlar arası haberleşme|Bataryayı şarj etme|Hava basma
+Pnömatik sistem ne ile çalışır?|Sıkıştırılmış hava|Hidrolik yağ|Buhar
+Enkoder neyi ölçer?|Dönme miktarını|Sıcaklığı|Nem oranını
+Jiroskop neyi algılar?|Açısal hızı|Rengi|Basıncı
+Hangisi yenilenebilir enerjidir?|Rüzgâr|Kömür|Doğal gaz
+Yeraltı suyunun aşırı çekilmesi kıyıda neye yol açabilir?|Tuzlanma|Kar yağışı|Volkanizma
+Işık yılı neyin birimidir?|Uzaklık|Zaman|Parlaklık
+Hücrenin enerji üreten organeli?|Mitokondri|Ribozom|Koful`.split('\n').map(x=>x.split('|'));
+// sponsor|olay|para|puan
+const S=`Çiğli Fen Lisesi|Atölye kapıları geç saate kadar açık.|200|1
+Çiğli Fen Lisesi|Okul tanıtım günü standı kurdun.|150|1
+Çiğli Fen Lisesi|Yeni üyeler takıma katıldı.|0|2
+SolidWorks|Öğrenci lisansları geldi.|250|1
+SolidWorks|CAD modelin ilk seferde uydu!|100|2
+SolidWorks|Tasarım eğitimi desteği.|200|1
+Ricco Tarz|Takım tişörtleri hazır.|300|0
+Ricco Tarz|Pit kıyafetin göz doldurdu.|150|1
+Ricco Tarz|Etkinlik için destek paketi.|400|0
+Fikret Yüksel Foundation|Kayıt ücreti hibesi!|600|0
+Fikret Yüksel Foundation|Gönüllülük çalışman takdir gördü.|200|2
+Fikret Yüksel Foundation|Sezon desteği onaylandı.|500|0
+Batel Elektromekanik|Motor ve kablo desteği.|350|0
+Batel Elektromekanik|Atölyede teknik gezi.|100|2
+Batel Elektromekanik|Yedek parça kutusu geldi.|300|1
+Aligalip İnşaat|Antrenman sahası kuruldu.|300|1
+Aligalip İnşaat|Malzeme bağışı.|400|0
+İzmir Büyükşehir Belediyesi|Şehir etkinliğinde robot sergiledin.|250|2
+İzmir Büyükşehir Belediyesi|Ulaşım desteği.|300|0
+İzmir Büyükşehir Belediyesi|Çevre projen destek buldu.|350|1`.split('\n').map(x=>x.split('|'));
+const M={f:["Turbo mentör","Zar atmadan önce kullan: +3 kare."],s:["Hızlı tamir","Bir tur beklemeyi iptal eder."],c:["Hakemle konuş","Bir cezayı tamamen iptal eder."]},MD=[..."fffsssscccc"].slice(0,10);
+const X=[["Yarışma Kuralları",3,0,200],["Kural İhlali",2,0,300],["Teknik Sorun",0,1,250],["Robot Hasarı",0,1,500]];
+const sq=[];[[0,'K'],[8,'R'],[16,'P'],[24,'M'],[32,'C'],[36,'s']].forEach(([i,t])=>sq[i]={t});[4,12,20,28].forEach((i,n)=>sq[i]={t:'x',n});
+let seq="dptdpsdptdpsdptdpsdptdpsdptdps".split('');seq[seq.lastIndexOf('d')]='t';let cnt={d:0,p:0};
+for(let i=0;i<40;i++)if(!sq[i]){let t=seq.shift();sq[i]={t,n:cnt[t]++}}
+const icon={K:'🚀',R:'🌟',P:'🔧',M:'🧭',C:'🏆',e:'🌀',s:'🤝',t:'⚛️',d:'🏢',p:'💡',x:'⚠️'};
+const name=s=>s.t=='d'?D[s.n][0]:s.t=='p'?J[s.n][0]:s.t=='x'?X[s.n][0]:{K:'Kick-Off',R:'Rookie All Star',P:'Pit Alanı',M:'Mentör',C:'Şampiyona',e:'Uzay Olayı',s:'Sponsor Kartı',t:'STEM Kartı'}[s.t];
+const desc=s=>s.t=='d'?D[s.n][1]+' Fiyat $300, ziyaret ücreti $100. Sahibi her Kick-Off\'ta +1 puan alır.':s.t=='p'?J[s.n][1]+' +1 puan, +$100.':s.t=='x'?`${X[s.n][1]?X[s.n][1]+' kare geri':'1 tur bekle'}, -$${X[s.n][3]}.`:{K:'Her geçişte +$200 ve departman başına +1 puan.',R:'+3 puan, +$800.',P:'Bir tur daha oyna.',M:'Bir joker kartı ve $150.',C:'Giriş ücretini ödersen +10 puan alıp şampiyon olursun; yoksa +$300.',e:'Sürpriz bir uzay olayı yaşanır.',s:'Sponsor kartı çek.',t:'Doğru cevap +2 puan. Üst üste 3 doğru +2 bonus.'}[s.t];
+const pt=i=>{let v=k=>{let a=(k*36-90)*Math.PI/180,r=k%2?220:470;return[r*Math.cos(a),r*Math.sin(a)]},a=v(i/4|0),b=v(((i/4|0)+1)%10),f=i%4/4;return[a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f]};
+const col=['#38c6f4','#ff77c8','#ffd166','#6ee7a0'];let P=[],cur=0,busy=0,over=0,decks={};
+const draw=(k,src)=>{if(!decks[k]||!decks[k].length)decks[k]=mix([...src]);return decks[k].pop()};
+const log=t=>$('log').insertAdjacentHTML('afterbegin',`<div>${P[cur].n}: ${t}</div>`);
+function render(){let h='';
+sq.forEach((s,i)=>{let[x,y]=pt(i),o=P.findIndex(p=>p.own.includes(s.n));h+=`<g onclick="info(${i})" style="cursor:pointer"><polygon points="${hx(x,y+11)}" fill="#05061a" stroke="#4c3aa8" stroke-width="3"/><polygon points="${[0,1,2,3,4,5].map(k=>[x+31*Math.cos(k*Math.PI/3),y+31*Math.sin(k*Math.PI/3)])}" fill="url(#h${s.t})" stroke="${s.t=='d'&&o>-1?col[o]:'#6c7ae0'}" stroke-width="${s.t=='d'&&o>-1?7:2}"/><text x="${x}" y="${y+1}" text-anchor="middle" font-size="23">${ic(s)}</text><text x="${x}" y="${y+19}" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">${short(s)}</text></g>`});
+P.map((p,i)=>i).sort(a=>a==cur?1:-1).forEach(i=>{let p=P[i],[x,y]=pt(p.at),m=P.filter(q=>q.at==p.at),dx=(m.indexOf(p)-(m.length-1)/2)*40,me=i==cur;h+=`<g style="pointer-events:none" transform="translate(${x+dx} ${y-30})"><ellipse cy="28" rx="${me?36:24}" ry="12" fill="${col[i]}" opacity=".8" class="${me?'core':''}"/><g class="${me?'hop':''}"><g transform="scale(${me?1.35:1})">${A[p.a][1]}</g>${me?`<path d="M-13 -68h26l-13 18z" fill="${col[i]}" stroke="#fff" stroke-width="3"/>`:''}</g></g>`});$('dy').innerHTML=h;
+$('ps').innerHTML=P.map((p,i)=>`<div class="p ${i==cur?'on':''}"><svg class="av" viewBox="-30 -34 60 64" style="border-bottom:3px solid ${col[i]}">${A[p.a][1]}</svg><b>${p.n}</b><span>$${p.$}</span><span>${p.pt} puan</span><span>${p.own.length} dep.</span></div>`).join('')}
+const PM=[['22.06.2026','Sayı belirtilmedi'],['18.08.2026','Sayı belirtilmedi'],['29.09.2026','70 kişi'],['22-23.10.2026','600 öğrenci'],['19.12.2026','Geri dönüş bekleniyor'],['13.06.2026','90 kişi, 35 takım'],['09.10.2026','12 kişi'],['10-11.09.2026','43 kişi'],['12.05.2026','25 kişi'],['07.05.2026','6500 kişi']];
+function proj(n,f=()=>{},note=''){let[t,d,img]=J[n];skin='';modal(`<div style="text-align:center;font-size:80px">${img?`<img src="${img}" alt="${t}" style="max-width:100%">`:ic({t:'p',n})}</div><h2>${t}</h2><p>${d}</p><p><b>Tarih:</b> ${PM[n][0]}<br><b>İlham verilen:</b> ${PM[n][1]}</p>${note}`,[[note?'Devam et':'Kapat',f]])}
+function info(i){if(sq[i].t=='p'&&!busy)proj(sq[i].n);$('info').textContent=name(sq[i])+': '+desc(sq[i])}
+let skin='';function modal(html,btns){$('m').className='c '+skin;$('m').innerHTML=html;btns.forEach(([t,f,dis,cls])=>{let b=document.createElement('button');b.textContent=t;b.disabled=!!dis;b.className=cls||'';b.onclick=()=>{$('ov').style.display='none';f()};$('m').append(b)});$('ov').style.display='grid'}
+const say=(h,f=end)=>{render();modal(h,[['Tamam',f]])};
+const card=(title,f)=>{skin=title[0]=='S'?(title[1]=='T'?'stem':'sp'):'men';modal('',[['Kartı çevir',f,0,'back']])};
+function turn(){skin='';let p=P[cur];render();if(p.wait){let k=p.held.indexOf('s');p.wait=0;if(k<0)return say(`<h2>${p.n} bu tur bekliyor</h2>`,next);p.held.splice(k,1);log('Hızlı tamir ile beklemedi')}
+let k=p.held.indexOf('f');$('act').innerHTML=`<button onclick="roll(0)">Zar at</button>`+(k>-1?`<button onclick="roll(3)">Turbo mentör ile at (+3)</button>`:'')+`<div>Jokerlerin: ${p.held.map(c=>M[c][0]).join(', ')||'yok'}</div>`}
+function roll(extra){if(busy)return;busy=1;let p=P[cur],d=[...Array(G.dice)].reduce(a=>a+1+rnd(6),0),n=d+extra;if(extra)p.held.splice(p.held.indexOf('f'),1);$('act').innerHTML=`<h2>Zar: ${d}${extra?' + 3':''}</h2>`;log(n+' kare ilerledi');
+let t=setInterval(()=>{p.at=(p.at+1)%40;if(!p.at){p.$+=200;p.pt+=p.own.length;log(`Kick-Off: +$200, +${p.own.length} puan`)}render();if(!--n){clearInterval(t);land()}},160)}
+function land(){let p=P[cur],s=sq[p.at],h=`<h2>${icon[s.t]} ${name(s)}</h2><p>${desc(s)}</p>`;info(p.at);
+if(s.t=='d'){let o=P.find(q=>q.own.includes(s.n));if(!o)return modal(h,[['Satın al ($300)',()=>{p.$-=300;p.own.push(s.n);log(name(s)+' alındı');end()},p.$<300],['Geç',end]]);if(o!=p){let f=Math.min(100,p.$);p.$-=f;o.$+=f;return say(h+`<p>${o.n} takımına $${f} danışmanlık ücreti ödedin.</p>`)}return say(h+'<p>Bu departman senin.</p>')}
+if(s.t=='p'){p.pt++;p.$+=100;render();return proj(s.n,end,'<p><b>Ödül: +1 puan, +$100</b></p>')}
+if(s.t=='R'){p.pt+=3;p.$+=800}
+if(s.t=='P'){p.again=1}
+if(s.t=='M'){let c=draw('m',MD);p.held.push(c);p.$+=150;return card('Mentör Jokeri',()=>say(`<h2>${M[c][0]}</h2><p>${M[c][1]}</p>`))}
+if(s.t=='C'){if(p.$>=G.fee){p.$-=G.fee;p.pt+=10;return win(p,`Şampiyona Finali: $${G.fee} giriş ücreti ödendi, +10 bonus puan`)}let need=G.fee-p.$;p.$+=300;return say(`<h2>🏆 Henüz şampiyon değilsin</h2><p>Finale katılmak için $${G.fee} gerekiyor, $${need} eksiğin vardı.</p><progress max="${G.fee}" value="${G.fee-need}" style="width:100%"></progress><p>Seyirci desteği olarak +$300 aldın. Paran yettiğinde bu kareye tekrar gelirsen kazanırsın.</p>`)}
+if(s.t=='e'){let[t,x,m,q,mv,ag]=draw('e',E);p.$=Math.max(0,p.$+m);p.pt+=q;if(mv&&mv<20&&p.at+mv>=40){p.$+=200;p.pt+=p.own.length}p.at=(p.at+mv)%40;if(ag)p.again=1;return say(`<h2>🌀 ${t}</h2><p>${x}</p><p>${m?(m>0?'+':'-')+'$'+Math.abs(m):''} ${q?'+'+q+' puan':''}</p>`)}
+if(s.t=='s'){let[w,e,$$,q]=draw('s',S);p.$+=+$$;p.pt+=+q;return card('Sponsor Kartı',()=>say(`<h2>${w}</h2><p>${e}</p><p>+$${$$}, +${q} puan</p>`))}
+if(s.t=='t'){let[q,a,...w]=draw('t',Q);return card('STEM Bilgi Kartı',()=>modal(`<h3>${q}</h3>`,mix([a,...w]).map(o=>[o,()=>{let ok=o==a;if(ok){p.pt+=2;if(++p.run==3){p.pt+=2;p.run=0}}else p.run=0;say(`<h2>${ok?'Doğru, +2 puan':'Yanlış'}</h2><p>Cevap: ${a}</p>`)}])))}
+if(s.t=='x'){let[,back,w,c]=X[s.n],go=()=>{p.at=(p.at+40-back)%40;p.wait=w;p.$=Math.max(0,p.$-c);log(name(s)+' cezası');say(h+'<p>Ceza uygulandı.</p>')},k=p.held.indexOf('c');return modal(h,[['Cezayı al',go],...(k>-1?[['Jokerle iptal et',()=>{p.held.splice(k,1);end()}]]:[])])}
+say(h)}
+function win(p,why){over=1;skin='';render();$('act').innerHTML='';$('fx').innerHTML=Array.from({length:80},()=>`<i style="left:${rnd(100)}%;color:${['#ffd166','#38c6f4','#c38bff','#fff'][rnd(4)]};font-size:${12+rnd(26)}px;animation-duration:${3+rnd(4)}s;animation-delay:-${rnd(60)/10}s">✦</i>`).join('');modal(`<div style="text-align:center"><div style="font-size:90px">🏆</div><p>Kazanan takım</p><h1 style="color:#ffd166;font-size:40px;text-shadow:0 0 24px #ffd166">${p.n}</h1><p>${why}</p><p>Toplam ${p.pt} puan</p></div>`,[['Yeni oyun',()=>{$('fx').innerHTML='';setup()}]])}
+function end(){let p=P[cur];if(p.pt>=G.pt)return win(p,`Puan Liderliği: ${G.pt} puan hedefine ulaşıldı`);if(p.again){p.again=0;busy=0;return turn()}next()}
+function next(){busy=0;cur=(cur+1)%P.length;turn()}
+function setup(){$('log').innerHTML='';skin='';P=[];modal('<h2>Oyun süresi</h2><p>İki kazanma yolu var: tur sonunda puan hedefine ulaşmak veya giriş ücretiyle Şampiyona karesine gelmek (anında kazanır).</p>',[['Hızlı: 20 puan, $2000, iki zar',()=>count({pt:20,fee:2000,dice:2})],['Klasik: 30 puan, $3600, tek zar',()=>count({pt:30,fee:3600,dice:1})]])}
+function count(g){G=g;modal('<h2>Kaç takım oynayacak?</h2>',[2,3,4].map(n=>[n+' takım',()=>pick(n)]))}
+function pick(n){if(P.length==n){cur=busy=over=0;decks={};$('ov').style.display='none';return turn()}let x=['Lyron','Takım 2','Takım 3','Takım 4'][P.length];modal(`<h2>${x}: karakterini seç</h2>`,[]);A.forEach((c,a)=>{if(P.some(p=>p.a==a))return;let b=document.createElement('button');b.innerHTML=`<svg class="av" viewBox="-30 -34 60 64">${c[1]}</svg>${c[0]}`;b.onclick=()=>{P.push({n:x,a,$:200,pt:0,at:0,own:[],held:[],run:0});pick(n)};$('m').append(b)});$('ov').style.display='grid'}
+let G;const eye=(x,y,r=5)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#fff"/><circle cx="${x}" cy="${y}" r="${r/2}" fill="#111"/>`;
+const A=[['Robot Volt',`<path d="M0-22V-32" stroke="#fff" stroke-width="3"/><circle cy="-31" r="4" fill="#ffd166"/><rect x="-20" y="-22" width="40" height="28" rx="7" fill="#38c6f4" stroke="#fff" stroke-width="2"/>${eye(-8,-9)}${eye(8,-9)}<rect x="-14" y="8" width="28" height="18" rx="5" fill="#8fa6c8"/>`],['Yıldız Nova',`<path d="M0-31L8-11L29-9L13 5L19 27L0 15L-19 27L-13 5L-29-9L-8-11Z" fill="#ffd166" stroke="#fff" stroke-width="2"/>${eye(-7,0,4)}${eye(7,0,4)}`],['Uzay Kedisi',`<path d="M-22-8L-20-30L-6-18H6L20-30L22-8Q26 24 0 25Q-26 24-22-8Z" fill="#ff9bd2" stroke="#fff" stroke-width="2"/>${eye(-9,-1)}${eye(9,-1)}<path d="M-4 11q4 5 8 0" stroke="#111" stroke-width="2" fill="none"/>`],['Tek Göz Lumi',`<path d="M-22 2Q-22-30 0-30T22 2Z" fill="#a874ff" stroke="#fff" stroke-width="2"/><path d="M-15 2q-7 12 0 24M-5 2q7 12 0 24M5 2q-7 12 0 24M15 2q7 12 0 24" stroke="#c9a6ff" stroke-width="5" fill="none"/>${eye(0,-12,10)}`],['Roket Pilotu',`<path d="M0-33Q20-12 13 18H-13Q-20-12 0-33Z" fill="#e8ecff"/><path d="M-13 3L-25 23L-12 18M13 3L25 23L12 18" fill="#ff5d73"/><path d="M-8 19L0 32L8 19Z" fill="#ffb020"/>${eye(0,-9,9)}`],['Gezegen Pino',`<circle cy="-2" r="22" fill="#6ee7a0" stroke="#fff" stroke-width="2"/><ellipse cy="4" rx="30" ry="8" fill="none" stroke="#ffd166" stroke-width="4"/>${eye(-7,-9,4)}${eye(7,-9,4)}`]];
+const hx=(x,y)=>[0,1,2,3,4,5].map(k=>[x+34*Math.cos(k*Math.PI/3),y+34*Math.sin(k*Math.PI/3)]);
+const ic=s=>s.t=='d'?['🏅','🗂️','📋','💰','📱','📐','⚙️','💻','⚡'][s.n]:s.t=='p'?['📘','🎙️','🃏','🎨','🎧','🖌️','🌍','🔬','🐦','🤖'][s.n]:icon[s.t];
+const short=s=>s.t=='d'?['Awards','Döküman','Proje','Fonlama','Sosyal','CAD','Mekanik','Yazılım','Elektrik'][s.n]:s.t=='p'?['FRC101','TalkHub','Cards','Design','Brighter','Canva','COP31','IdeaLab','Delta','Lyrobot'][s.n]:s.t=='x'?'Ceza':{K:'Kick-Off',R:'Rookie',P:'Pit',M:'Mentör',C:'Final',s:'Sponsor',t:'STEM',e:'Olay'}[s.t];
+['t','s'].forEach(t=>sq.filter(q=>q.t==t).slice(0,3).forEach(q=>q.t='e'));
+// başlık|olay|para|puan|kare|tekrar
+const E=[['Meteor yağmuru','Atölyeni toparladın.',-150,1,0,0],['Solucan deliği','8 kare ileri ışınlandın.',0,0,8,0],['Zaman kırılması','Bir tur daha oyna.',0,0,0,1],['İttifak daveti','Güçlü bir ortak buldun.',200,2,0,0],['Viral video','Robotun herkesin dilinde.',100,3,0,0],['Kara delik','5 kare geri çekildin.',0,0,35,0],['Gece mesaisi','Robot zamanında bitti.',0,3,0,0],['Kayıp kargo','Parçalar yeniden sipariş edildi.',-200,0,0,0],['Süpernova','Büyük bağış geldi!',500,0,0,0],['Scrimmage zaferi','Antrenman maçını aldın.',150,2,0,0]];
+const ray=(k,r)=>{let a=(k*36-90)*Math.PI/180;return[r*Math.cos(a),r*Math.sin(a)]},star=(o,i)=>[...Array(10)].map((_,k)=>ray(k,k%2?i:o));
+const base=`<radialGradient id="g"><stop stop-color="#e9d5ff"/><stop offset=".25" stop-color="#8b3dff"/><stop offset="1" stop-color="#0a0d2c" stop-opacity=".2"/></radialGradient><filter id="f" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="9"/></filter>`;
+const inner=[...Array(110)].map(()=>`<circle cx="${rnd(1020)-510}" cy="${rnd(960)-510}" r="${1+rnd(3)/2}" fill="#cfe" opacity=".6"/>`).join('')+[490,360,155].map((r,i)=>`<circle class="ring" r="${r}" fill="none" stroke="${i%2?'#38c6f4':'#a874ff'}" stroke-width="2" stroke-dasharray="${40+i*20} 18 4 18" opacity=".45"/>`).join('')+[44,33,22,11].map(d=>`<polygon points="${star(470,220)}" transform="translate(0 ${d})" fill="#1c0d49" stroke="#3d2292" stroke-width="18"/>`).join('')+`<polygon points="${star(470,220)}" fill="url(#g)" stroke="#a874ff" stroke-width="26" filter="url(#f)"/><polygon points="${star(470,220)}" fill="url(#g)" stroke="#38c6f4" stroke-width="5"/><polygon points="${star(350,160)}" fill="none" stroke="#a874ff" stroke-width="2"/>`+[1,3,5,7,9].map(k=>`<polyline class="rift" points="0,0 ${ray(k-.3,70)} ${ray(k+.25,125)} ${ray(k,200)}" fill="none" stroke="#d8b4fe" stroke-width="4"/>`).join('')+`<circle class="core" r="100" fill="url(#g)"/><text text-anchor="middle" font-size="80" y="18">🏆</text><text text-anchor="middle" fill="#fff" font-size="26" font-weight="800" y="64">Şampiyona</text>`;
+const hue={K:'#12a5c8',R:'#c79112',P:'#4b6b8f',M:'#7b3fd0',C:'#d4a017',d:'#2450c8',p:'#7130c4',t:'#0d7f9c',s:'#a06a10',e:'#1b8a6b',x:'#b02458'};
+const orb=(x,y,r,c,ring)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="url(#o${c})"/>`+(ring?`<ellipse cx="${x}" cy="${y}" rx="${r*1.8}" ry="${r*.45}" fill="none" stroke="#b9a4ff" stroke-width="5" opacity=".7" transform="rotate(-18 ${x} ${y})"/>`:'');
+$('bg').innerHTML='<defs>'+Object.entries(hue).map(([k,c])=>`<linearGradient id="h${k}" x2="0" y2="1"><stop stop-color="${c}"/><stop offset="1" stop-color="#0b0e2e"/></linearGradient>`).join('')+['#ff8ac8','#5ad1ff','#b48cff'].map((c,i)=>`<radialGradient id="o${i}" cx=".3" cy=".3"><stop stop-color="#fff"/><stop offset=".25" stop-color="${c}"/><stop offset="1" stop-color="#150a38"/></radialGradient>`).join('')+base+'</defs>'
++`<circle r="505" fill="#0d1340" opacity=".75" stroke="#38c6f4" stroke-width="3"/>`+[470,400,300,230].map(r=>`<circle r="${r}" fill="none" stroke="#5d6fe0" opacity=".25"/>`).join('')+[...Array(20)].map((_,i)=>`<line x2="${505*Math.cos(i*Math.PI/10)}" y2="${505*Math.sin(i*Math.PI/10)}" stroke="#5d6fe0" opacity=".16"/>`).join('')
++orb(-420,-440,52,0,1)+orb(430,-430,38,1)+orb(-455,340,30,2)+orb(425,370,58,2,1)
++inner
++`<polygon class="flow" points="${sq.map((_,i)=>pt(i))}" fill="none" stroke="#7ee7ff" stroke-width="12" stroke-dasharray="4 22" stroke-linecap="round"/>`
++[['PUBLIC RELATIONS',-285,-250],['ENGINEERING',285,-250]].map(([t,x,y])=>`<text x="${x}" y="${y}" text-anchor="middle" font-size="28" font-weight="800" fill="#cdd6ff">${t}</text>`).join('');
+document.head.insertAdjacentHTML('beforeend','<style>.flow{animation:fl 1.2s linear infinite}@keyframes fl{to{stroke-dashoffset:-52}}</style>');
+render();setup();
+</script></body></html>
